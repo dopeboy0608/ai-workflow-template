@@ -1,6 +1,6 @@
 # Tracker fragment: none (local documents only)
 
-No issue tracker. Work items are plain requests; large tasks are tracked in the strategy's own documents. Nothing in the generated files may mention `gh`, issue numbers, labels, or `Closes #N`.
+No issue tracker. Work items are plain requests; large tasks are tracked in the `feature-strategy` documents. Nothing in the generated files may mention `gh`, issue numbers, labels, or `Closes #N`.
 
 ## Slot values
 
@@ -14,8 +14,7 @@ No issue tracker. Work items are plain requests; large tasks are tracked in the 
 - `{{LABEL_STEP}}` → removed (no label step).
 - `{{BRANCH_PATTERN}}` → `<type>/<slug>`. `{{BRANCH_TYPE_RULE}}` → "Choose the type from the nature of the request (`bug/`, `feature/`, `chore/`, `docs/`) and the slug from the title; confirm both with the user."
 - `{{HANDOFF_EXAMPLE}}` → `<title> — <requirements summary>`.
-- `{{STRATEGY_TRACKER_NOTES}}` → empty.
-- `{{LARGE_TASK_NOTE}}` → " Large tasks are recorded in the documents of the selected large-task workflow." when a strategy is selected; empty when the strategy is `none`.
+- `{{LARGE_TASK_NOTE}}` → " Large tasks are recorded in the `feature-strategy` documents."
 - Needs: nothing. the environment part of `ai-workflow-setup` skips the `gh` check, the label check, and nothing else changes.
 - **Edits to the common templates** (so that nothing about issues remains): in `core/claude-md.md` remove the "Related issue/ticket" line of the history log format and write "Related PR" instead of "Related issue/PR" in the troubleshooting format; in `core/trouble-shooting.md` write "Related PR" instead of "Related issue/PR".
 

@@ -15,7 +15,6 @@ The user names a tracker. The skill writes the name and delegates everything els
 - `{{LABEL_STEP}}` → removed. State changes (for example moving a ticket to in-progress) happen only when the user asks, with the tracker's own tool.
 - `{{BRANCH_PATTERN}}` → `<type>/<KEY>-<description>`. `{{BRANCH_TYPE_RULE}}` → "Choose the type from the ticket type or the nature of the work (`bug/`, `feature/`, `chore/`, `docs/`) and confirm with the user."
 - `{{HANDOFF_EXAMPLE}}` → `<KEY>: <title> — <description summary>`.
-- `{{STRATEGY_TRACKER_NOTES}}` → empty.
 - Needs (for the summary): access to that tracker from this session. the environment part of `ai-workflow-setup` only tells the user to set it up; it runs and installs nothing. `<name>` appears only in the marker and in this fragment's own rules block and the `{{TRACKER_SECTION_NAME}}` / `{{ISSUE_LOOKUP}}` values above.
 
 ## Rules (`{{TRACKER_RULES}}`)

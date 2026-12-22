@@ -2,7 +2,7 @@
 
 Source for the generated `CLAUDE.md`. Fill every `{{SLOT}}` from the interview and the selected presets, then translate all prose into the document language from interview question 1 (see the language table in `SKILL.md`). Keep every instruction below the marker line. Some bullets start with a stack condition in parentheses ("Frontend and full-stack projects only…", "Same condition."). Like the `{{SLOT}}` markers, these conditions are template markup: for a backend-only stack leave out the bullets they cover; otherwise keep those bullets without the condition text. Remove this header, and drop any section whose slot is empty only if the section says so.
 
-Slots: `{{PROJECT_PURPOSE}}`, `{{COMMANDS}}`, `{{DIR_STRUCTURE}}`, `{{TECH_STACK}}`, `{{STRATEGY_SKILL}}` (once, in the large-task bullet; absent when the strategy is `none`), `{{TRACKER_RULES}}` (from `trackers/<tracker>.md`; the block of the selected tracker only — GitHub issue management, "Work tracking" for none, or the delegated section for another tracker), `{{STRATEGY_RULES}}` (from `strategies/<strategy>.md`, "Workflow rules" block; absent when the strategy is `none`, see `strategies/none.md` for the other edits), `{{MARKER}}` (the settings marker line), `{{LARGE_TASK_NOTE}}` (only inside the tracker `none` block), `{{TICKET_REF}}` (from the tracker fragment: `#N` for GitHub, the ticket key for another tracker; the line is removed for tracker `none`).
+Slots: `{{PROJECT_PURPOSE}}`, `{{COMMANDS}}`, `{{DIR_STRUCTURE}}`, `{{TECH_STACK}}`, `{{TRACKER_RULES}}` (from `trackers/<tracker>.md`; the block of the selected tracker only — GitHub issue management, "Work tracking" for none, or the delegated section for another tracker), `{{WORKFLOW_RULES}}` (from `references/feature-strategy.md`, "Workflow rules" block), `{{MARKER}}` (the settings marker line), `{{LARGE_TASK_NOTE}}` (only inside the tracker `none` block), `{{TICKET_REF}}` (from the tracker fragment: `#N` for GitHub, the ticket key for another tracker; the line is removed for tracker `none`).
 
 ---BEGIN---
 # CLAUDE.md
@@ -59,11 +59,11 @@ When extra libraries (TanStack Query, etc.) seem necessary, do not add them on y
 Start work with the `issue-start` skill (`.claude/skills/issue-start/`), once the work item is defined. It reads the work item and recommends one of two paths; the user always makes the final choice.
 
 - **Small task (implement directly)**: create the branch → implement → test/format/lint → (on request) commit/PR. The request or the work item is the spec; do not write a separate spec document.
-- **Large task**: the user runs `/{{STRATEGY_SKILL}}` (explicit-invocation skill); `issue-start` prepares the issue and hands over a paste-ready command. The procedure and artifacts follow that skill.
+- **Large task**: the user runs `/feature-strategy` (explicit-invocation skill); `issue-start` prepares the issue and hands over a paste-ready command. The procedure and artifacts follow that skill.
 
-The recommendation criteria are in "Task routing criteria" of `docs/ARCHITECTURE.md`. Both paths follow the tracker and branch conventions above, and commit/PR only when the user explicitly asks (except where the strategy rules below say otherwise).
+The recommendation criteria are in "Task routing criteria" of `docs/ARCHITECTURE.md`. Both paths follow the tracker and branch conventions above, and commit/PR only when the user explicitly asks (except where the large-task rules below say otherwise).
 
-{{STRATEGY_RULES}}
+{{WORKFLOW_RULES}}
 
 ## Keeping these documents in sync
 

@@ -5,8 +5,8 @@ Tracker with built-in support (the `gh` CLI). Rules in this file are the only pl
 ## Slot values
 
 - Marker value: `tracker=github`.
-- `{{ISSUE_LOOKUP}}` (used by `project-skills/issue-start.md`): run `gh issue view <N> --json number,title,body,labels,state` and read title, body, and labels. With a large-task strategy, pass these to the strategy skill as issue number / title / body summary.
-- `{{STRATEGY_TRACKER_NOTES}}`: the "GitHub issue mapping" block of the selected strategy fragment (empty if the strategy has none).
+- `{{ISSUE_LOOKUP}}` (used by `project-skills/issue-start.md`): run `gh issue view <N> --json number,title,body,labels,state` and read title, body, and labels. For a large task, pass these to `feature-strategy` as issue number / title / body summary.
+- `{{SUBISSUE_NOTES}}`: the "GitHub issue mapping" block in `references/feature-strategy.md`.
 - `{{TRIGGER_PHRASES}}` → "'start issue #N', 'pick up the issue'".
 - `{{TICKET_REF}}` → `#N`. `{{PREP_PHRASE}}` → "the label and branch".
 - `{{ARG_NOUN}}` → "an issue number". `{{ARG_HINT}}` → "issue number (e.g. 24)". `{{ITEM_INPUT}}` → "**Issue number**: if `$ARGUMENTS` has none, ask the user." `{{TRACKER_SECTION_NAME}}` → "GitHub issue management".
@@ -31,5 +31,5 @@ Register, edit, and change the state of issues with the `gh` CLI. Ask the user f
 - **PR link**: a PR with a related issue automatically gets `Closes #N` in its description.
 - **Direct push without a PR**: do not put closing keywords (`Closes #N`) in commit messages. After the work is done, ask "Close issue #N?" and close it with `gh issue close`.
 - **Branch deletion**: never delete branches (local/remote) automatically, even after a PR merge. Delete only on the user's explicit request.
-{{STRATEGY_TRACKER_NOTES}}
+{{SUBISSUE_NOTES}}
 ---END---

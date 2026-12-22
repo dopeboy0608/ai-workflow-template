@@ -1,16 +1,13 @@
-# Preset fragment: feature-strategy
+# Large-task workflow: feature-strategy
 
-Target stack: frontend / full-stack. Artifacts and sub-task rules for this strategy live only in this file.
+Large tasks always go to the `feature-strategy` skill (small tasks are implemented directly). Its artifact locations and sub-task rules live only in this file.
 
-## Slot values
+## The large-task path
 
-- `{{STRATEGY_SKILL}}` → `feature-strategy`.
-- `{{STRATEGY_PRECHECK}}` → empty.
-- `{{STRATEGY_INVOKE_NOTE}}` → "With a plugin install the command is `/dopeboy0608-skills:feature-strategy`."
-- Marker value: `strategy=feature-strategy`.
-- Requires (for the summary): the `feature-strategy` skill (plugin or `.claude/skills/feature-strategy`). Without it the large-task path does not work. the environment part of `ai-workflow-setup` checks this.
+- `issue-start` hands over a paste-ready `/feature-strategy` command; with a plugin install it is `/dopeboy0608-skills:feature-strategy`.
+- Requires (for the summary): the `feature-strategy` skill (plugin or `.claude/skills/feature-strategy`). Without it the large-task path does not work; B4 checks this. The skill is frontend-focused; say so for a backend-only stack.
 
-## Workflow rules (`{{STRATEGY_RULES}}`)
+## Workflow rules (`{{WORKFLOW_RULES}}`)
 
 Write this block into CLAUDE.md, translated, directly after the "Starting work on an issue" section. The six bullets from "Feature document" to "Draft PR" depend on the tracker: write the selected tracker's version from "Tracker variants of the rules" below and never mix them.
 
@@ -55,7 +52,7 @@ The six bullets exactly as written above (Feature document through Draft PR).
 
 ## GitHub issue mapping (inserted into the tracker rules)
 
-Used by `trackers/github.md` at `{{STRATEGY_TRACKER_NOTES}}`:
+Used by `trackers/github.md` at `{{SUBISSUE_NOTES}}`:
 
 ---BEGIN---
 - **Sub-tasks and links**: only after the user approves creating tracker sub-tasks (the strategy asks every time; the default is no), create them as sub-issues linked under the story issue. Check what your `gh` version supports; if there is no command for linking sub-issues, use `gh api` with the sub-issues REST endpoint. Never create labels yourself; show the `gh label create` command for the user to run.

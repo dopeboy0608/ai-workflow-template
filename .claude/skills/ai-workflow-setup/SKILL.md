@@ -10,7 +10,7 @@ Initialize a project in two parts: **Part A** writes the rule documents that let
 
 > **Explicit invocation only.** Run only when the user calls `/ai-workflow-setup`.
 >
-> **Scope.** Large-task workflow: `feature-strategy`, `speckit`, a skill name the user types, or none. Issue tracker: GitHub issues, none (local documents only), or another tracker the user names (delegated, nothing tool-specific is written). Stack: frontend, backend, or full-stack. Do not improvise beyond these options.
+> **Scope.** Large tasks go to `feature-strategy`; small tasks are implemented directly. Issue tracker: GitHub issues, none (local documents only), or another tracker the user names (delegated, nothing tool-specific is written). Stack: frontend, backend, or full-stack. Do not improvise beyond these options. The only skill written into the project is `issue-start`.
 
 All source material is in this skill's `references/` folder. Never clone, fetch, or link an external template repository, and do not write links to one into the generated files.
 
@@ -22,14 +22,12 @@ All source material is in this skill's `references/` folder. Never clone, fetch,
 | `references/core/architecture.md` | `docs/ARCHITECTURE.md` |
 | `references/core/trouble-shooting.md` | `docs/TROUBLE_SHOOTING.md` |
 | `references/core/gitignore.md` | `.gitignore` lines, `docs/history/.gitkeep` |
-| `references/strategies/presets.md` | Strategy table, stack-based recommendation, fragment contract |
-| `references/strategies/feature-strategy.md`, `speckit.md`, `custom.md`, `none.md` | Only the fragment of the **selected** strategy is read and used |
+| `references/feature-strategy.md` | Large-task rules block, GitHub sub-issue notes, what the path requires |
 | `references/trackers/github.md`, `none.md`, `custom.md` | Only the fragment of the **selected** tracker is read and used |
 | `references/project-skills/issue-start.md` | `.claude/skills/issue-start/SKILL.md` |
 | `references/scaffold/fe-scaffold.md`, `be-scaffold.md` | Directory layout (B3) |
 | `references/quality-tools.md` | Formatter, linter, test tools (B2c) |
 | `references/ci-workflow.md` | CI workflow (B2d) |
-| `references/strategy-hooks.md` | Per-strategy setup (B4) |
 
 Slots are written `{{NAME}}`. Every slot must be replaced; no `{{` may remain in a written file.
 
@@ -50,18 +48,18 @@ A project made from `ai-workflow-template` starts with three things: this skill,
 ### A1. Pre-check (no writes)
 1. Look at the current directory: is it empty? Is it a git repository? Note which of these exist: `CLAUDE.md`, `docs/ARCHITECTURE.md`, `docs/TROUBLE_SHOOTING.md`, `.claude/skills/issue-start/SKILL.md`, `docs/history/.gitkeep`, `.gitignore`, `README.md`, `package.json` and similar manifests. If it is not a git repository, note it: the interview asks nothing extra, but the preview says that `issue-start` assumes git and asks whether to run `git init` (local only) after the files are written (see A3).
 2. **Existing files are never overwritten.** Mark each existing target as `skip`. An existing `README.md` is not a target here (see "Template files"); read it only to prefill interview answers, unless it is still the template's own README.
-3. **Re-run**: if `CLAUDE.md` contains the `ai-workflow:` marker, the project is already initialized. Read the strategy/tracker/stack/lang from the marker, do not repeat the interview, and only offer to create targets that are still missing (for example a deleted `issue-start`). If at least one target is missing, go to A3 (Preview and approval) for those targets only, then continue with Part B. On a re-run a missing `.gitignore` line or `docs/history/.gitkeep` counts as a missing target (append only the missing lines). A recreated `docs/ARCHITECTURE.md` needs purpose, stack and commands: read them from the existing `CLAUDE.md` and the marker, and write the "not decided" placeholder where a value cannot be found; do not interview. If nothing is missing, say that everything already exists and go straight to Part B without a preview.
+3. **Re-run**: if `CLAUDE.md` contains the `ai-workflow:` marker, the project is already initialized. Read the tracker/stack/lang from the marker, do not repeat the interview, and only offer to create targets that are still missing (for example a deleted `issue-start`). If at least one target is missing, go to A3 (Preview and approval) for those targets only, then continue with Part B. On a re-run a missing `.gitignore` line or `docs/history/.gitkeep` counts as a missing target (append only the missing lines). A recreated `docs/ARCHITECTURE.md` needs purpose, stack and commands: read them from the existing `CLAUDE.md` and the marker, and write the "not decided" placeholder where a value cannot be found; do not interview. If nothing is missing, say that everything already exists and go straight to Part B without a preview.
 4. If `CLAUDE.md` exists without the marker, do not touch it; tell the user and offer to generate only the other missing files, or stop.
 
 ### A2. Interview
-**Open with a clear banner before the first question**, so the user knows this is a guided interview and not an error: say that this is an 8-question setup interview, that nothing has been written yet, and that files are written only after the user approves a preview. Number every question ("Question 2/8"), and show your recommended answer on its own line. Speak in the user's language from the very first message (use the language of their earlier messages or the project's language setting); if it cannot be told, write the banner and first question in both English and Korean. Do not narrate internal steps such as reading references.
+**Open with a clear banner before the first question**, so the user knows this is a guided interview and not an error: say that this is an 7-question setup interview, that nothing has been written yet, and that files are written only after the user approves a preview. Number every question ("Question 2/7"), and show your recommended answer on its own line. Speak in the user's language from the very first message (use the language of their earlier messages or the project's language setting); if it cannot be told, write the banner and first question in both English and Korean. Do not narrate internal steps such as reading references.
 
 **Output of every turn in the interview is only: the question, then the recommended answer.** Never write sentences like "I will record X and then ask about Y", "the project is empty so nothing is skipped", or a restatement of the previous answer; at most one short acknowledgment word. The recommended answer is a separate line in the form `> Recommended: <answer>` (in the user's language), under every question including questions 1–5; if there is nothing sensible to recommend, offer the most common answer.
 
 **Question format** (use it for every question so the interview looks the same each time; translate the labels to the user's language):
 
 ```
-### Question 3/8 · Tech stack
+### Question 3/7 · Tech stack
 One line on why this is asked (what it decides later).
 
 1. Frontend  ← recommended
@@ -71,42 +69,37 @@ One line on why this is asked (what it decides later).
 > Recommended: 1. Frontend — one short reason.
 ```
 
-Use a numbered list whenever there is a fixed set of choices, mark the recommended one with `← recommended`, and keep the whole question under ~8 lines (questions 7 and 8 may use more lines for the one-line option descriptions). Free-text questions skip the list and keep the title, one-line reason, and the `> Recommended:` line.
+Use a numbered list whenever there is a fixed set of choices, mark the recommended one with `← recommended`, and keep the whole question under ~8 lines (question 7 may use more lines for the one-line option descriptions). Free-text questions skip the list and keep the title, one-line reason, and the `> Recommended:` line.
 
 One question at a time, each with your recommended answer; skip anything already known from the pre-check. Wait for the answer before the next question. Order:
 
 1. **Document language** — the language of the generated documents (`CLAUDE.md`, `docs/`, the `issue-start` skill). Offer `English`, `한국어`, and "other (type the language)", recommend the language the user has been writing in, and say that code, commands, file names, and skill names stay as they are. The interview itself continues in the user's language. Record the choice as `lang=<en|ko|code>` in the marker.
 2. **Purpose and current scope** — what the project does and what is in scope now.
-3. **Tech stack** — when asking, say plainly that **this workflow is optimized for frontend projects** (the directory layout, tool recommendations, and `feature-strategy` are frontend-oriented); backend and full-stack work too, with more general defaults. Asked before the strategy because the strategy recommendation depends on it; and whether it is **frontend / backend / full-stack** (ask directly if unclear). Language/framework, package manager, styling, state, routing, data fetching as relevant.
+3. **Tech stack** — when asking, say plainly that **this workflow is optimized for frontend projects** (the directory layout, tool recommendations, and the large-task skill `feature-strategy` are frontend-oriented); backend and full-stack work too, with more general defaults. Also ask whether it is **frontend / backend / full-stack** (ask directly if unclear). Language/framework, package manager, styling, state, routing, data fetching as relevant.
 4. **Commands and quality tools** — dev, build commands, plus the **formatter/linter** and **test runner** the project will use (these make the "format/lint after coding" and "run tests" rules in `CLAUDE.md` executable). Recommend by stack: frontend → Biome and Vitest + Testing Library; backend → the stack's standard pair (for example ruff + pytest). If the stack is not decided yet, or the user answers only part of this question, write "to be decided after setup" for the missing parts instead of inventing commands or silently recording the recommended tools; Part B offers the tools when it installs the environment. Record the chosen tool names in `CLAUDE.md` "Commands" and "Tech stack" as planned, not as installed.
 5. **Directory structure** — an existing plan, or "decide with the scaffolding in Part B".
 6. **Out of scope** — features intentionally excluded for now.
-7. **Large-task workflow** — ask this **after** the tech stack (question 3) is known; if the stack was "not decided", ask frontend / backend / full-stack first. Offer the options below (without "none" on a frontend-only stack) and put the stack-based recommendation first (see `references/strategies/presets.md`):
-   - Frontend / full-stack → recommend `feature-strategy`. For a **frontend-only** stack do not offer "none"; if the user asks for it, explain that frontend projects always keep a large-task path and use `feature-strategy` (`speckit` or direct input are still allowed).
-   - Backend only → say `feature-strategy` is a frontend-oriented skill and recommend `speckit`, direct input, or none instead; if the user still picks `feature-strategy`, follow it.
-   - Show each option with the one-line description from `references/strategies/presets.md` ("One-line descriptions"), and for the recommended `feature-strategy` say in one sentence what it does before recommending it.
-   - `speckit` (Spec Kit; needs the `specify` CLI, which you install yourself; Part B shows the commands and detects the result), **direct input** (ask for the skill name), **none** (every issue is implemented directly, no large-task path).
-8. **Issue tracker** — three options, GitHub issues recommended:
+7. **Issue tracker** — three options, GitHub issues recommended:
    - **GitHub issues** (recommended): issues, labels, and sub-issues are managed with the `gh` CLI; creating any of them always needs your approval.
-   - **None**: local documents only; no issues, labels, or `gh`. Large tasks are tracked in the strategy's documents (mention the `feature-strategy` detail — the story doc and one file per sub-task are the single source, sub-tasks numbered `01`, `02`, … — only when that strategy was chosen in question 7).
+   - **None**: local documents only; no issues, labels, or `gh`. Large tasks are tracked in the `feature-strategy` documents (the story doc and one file per sub-task are the single source, sub-tasks numbered `01`, `02`, …).
    - **Other (Jira, Linear, ...)**: ask for the tracker name only. The generated documents say to use that tracker's own tools; no tool-specific commands are written.
    Show the three options with these one-line descriptions. Nothing about the trackers that were not selected may appear in any generated file.
 
 ### A3. Preview and approval, then write
 1. Build the contents in memory from the references: replace slots, apply the language rule below. Fill **only** the sections the user answered; if an answer is "not decided", write a short honest placeholder sentence in that section, not a `{{slot}}`.
-2. Show the user a table: each file, `create` or `skip (already exists)`, and the substituted values (purpose, stack, strategy skill name, tracker, branch note). For `.gitignore`, list the lines that will be added. Show `issue-start` fully or its substituted lines. If the directory is not a git repository, also ask in this list: "Run `git init` (local only) after writing?" With a yes, the branch note names the branch `git init` will create (`git config init.defaultBranch`, else `master`); with a no, it reads "the default branch (set when git is initialized)". The `issue-start` frontmatter values must be double-quoted (see `project-skills/issue-start.md`, "Frontmatter safety"). Also list, one line each, what `CLAUDE.md` will make the agent do on its own: the daily history log, the troubleshooting log, and tests-first for pure functions, so the user approves them knowingly.
+2. Show the user a table: each file, `create` or `skip (already exists)`, and the substituted values (purpose, stack, tracker, branch note). For `.gitignore`, list the lines that will be added. Show `issue-start` fully or its substituted lines. If the directory is not a git repository, also ask in this list: "Run `git init` (local only) after writing?" With a yes, the branch note names the branch `git init` will create (`git config init.defaultBranch`, else `master`); with a no, it reads "the default branch (set when git is initialized)". The `issue-start` frontmatter values must be double-quoted (see `project-skills/issue-start.md`, "Frontmatter safety"). Also list, one line each, what `CLAUDE.md` will make the agent do on its own: the daily history log, the troubleshooting log, and tests-first for pure functions, so the user approves them knowingly.
 3. **Ask for approval.** If the user declines, write nothing and stop; offer to change answers.
 4. After approval, write: `CLAUDE.md`, `docs/ARCHITECTURE.md`, `docs/TROUBLE_SHOOTING.md`, `docs/history/.gitkeep`, `.claude/skills/issue-start/SKILL.md`, then append missing `.gitignore` lines. Use the Write tool only for files marked `create`. If the user approved `git init`, run it last and report the branch it created.
-5. The `{{STRATEGY_SKILL}}` slot is substituted in exactly one place in `CLAUDE.md` and one place in `issue-start`; the selected fragment's own rules block may also name its skill. Strategy-specific locations and rules (feature document directory, sub-issues, branch/commit/PR rules) appear only in the block inserted from the selected strategy fragment. Read only that fragment: nothing about a strategy that was not selected may appear in any generated file. For `none`, apply the edits listed in `strategies/none.md` and use the "no strategy" variant of `issue-start`.
-6. **Marker**: the first line under the title of `CLAUDE.md` is `<!-- ai-workflow: version=1.0.0 strategy=<feature-strategy|speckit|custom:<skill-name>|none> tracker=<github|none|custom:<name>> stack=<frontend|backend|fullstack> lang=<en|ko|code> -->`, so that Part B and later runs know the choices and which skill version generated the documents. Also keep `version=1.0.0` current when this skill changes.
+5. The large-task rules (feature document directory, sub-issues, branch/commit/PR rules) come from `references/feature-strategy.md`; use only the selected tracker's variant.
+6. **Marker**: the first line under the title of `CLAUDE.md` is `<!-- ai-workflow: version=1.1.0 tracker=<github|none|custom:<name>> stack=<frontend|backend|fullstack> lang=<en|ko|code> -->`, so that Part B and later runs know the choices and which skill version generated the documents. Also keep `version=1.1.0` current when this skill changes.
 
 
 ### A4. Summary, then continue
-Report what was created and skipped (short list), and state the **requirement of the selected strategy** (from its fragment's "Requires" line). Do not mention strategies that were not selected, not even to say that no trace of them remains; say only "no leftover `{{slots}}`". Then ask: "Set up the development environment now? (yes / later)". With "later", say that running `/ai-workflow-setup` again continues from Part B, and stop.
+Report what was created and skipped (short list), and state what the large-task path requires (the "Requires" line in `references/feature-strategy.md`). Then ask: "Set up the development environment now? (yes / later)". With "later", say that running `/ai-workflow-setup` again continues from Part B, and stop.
 
 # Part B — Development environment
 
-Ask for confirmation between steps. Write all user-facing text in the language of the project's `CLAUDE.md` (`lang=` in the marker when present). Start with a one-line banner that lists the steps (read choices → CLI → dependencies → quality tools → CI → directories → tools and strategy hook → report), numbered "Step n/8" as you go (one number per item of that list: B0–B1 → 1/8, B2 → 2/8, B2b → 3/8, B2c → 4/8, B2d → 5/8, B3 and B3b → 6/8, B4 → 7/8, B5 → 8/8; the approval prompt of B3b is part of Step 6/8), so prompts are not mistaken for errors. Do not narrate internal steps such as reading references.
+Ask for confirmation between steps. Write all user-facing text in the language of the project's `CLAUDE.md` (`lang=` in the marker when present). Start with a one-line banner that lists the steps (read choices → CLI → dependencies → quality tools → CI → directories → required tools → report), numbered "Step n/8" as you go (one number per item of that list: B0–B1 → 1/8, B2 → 2/8, B2b → 3/8, B2c → 4/8, B2d → 5/8, B3 and B3b → 6/8, B4 → 7/8, B5 → 8/8; the approval prompt of B3b is part of Step 6/8), so prompts are not mistaken for errors. Do not narrate internal steps such as reading references.
 
 **Prompt format** (use it for every approval question in every step, so the steps look the same each time; translate the labels):
 
@@ -127,7 +120,7 @@ Creates: package.json, rsbuild config, src/ entry files
 Always show: step title, one-sentence purpose, the choices (or the single proposed action), the exact command, what will be created or changed, and a closing one-line question. Mark the recommended choice with `← recommended`. Keep each prompt under ~12 lines.
 
 ### B0. Read the project's choices
-Read `CLAUDE.md`. The marker `<!-- ai-workflow: version=… strategy=… tracker=… stack=… lang=… -->` gives the strategy, tracker, stack, and document language. If the file or marker is missing, do Part A first (if the user has their own `CLAUDE.md` without the marker, ask for the four values (strategy, tracker, stack, document language) and continue if they insist). Do not edit `CLAUDE.md` or `docs/` except in B3b and where a strategy hook in B4 says to.
+Read `CLAUDE.md`. The marker `<!-- ai-workflow: version=… tracker=… stack=… lang=… -->` gives the tracker, stack, and document language. If the file or marker is missing, do Part A first (if the user has their own `CLAUDE.md` without the marker, ask for the three values (tracker, stack, document language) and continue if they insist). Do not edit `CLAUDE.md` or `docs/` except in B3b.
 
 ### B1. Judge the stack
 Use `stack=` from the marker; if absent or unclear, ask "frontend, backend, or full-stack?".
@@ -169,16 +162,15 @@ Part A may have left "not decided yet" sentences. After B2–B3, show the user a
 - **Check `.gitignore`:** scaffolding CLIs may rewrite it. Confirm the `docs/history/*` lines from Part A are still there and re-add only the missing lines. Note that the CLI may also have created its own `README.md`; mention it and leave it as is.
 
 ### B4. External dependencies (only what the choices need)
-- **`dopeboy0608-skills` plugin** (provides `code-organizer` and `fowler-refactor` for frontend and full-stack projects, and `feature-strategy` when selected; a backend-only project with another strategy needs none of them, so skip this item): check first whether the skills are present locally (`.claude/skills/code-organizer`, `.claude/skills/fowler-refactor`, and `.claude/skills/feature-strategy` when selected, or the same under `~/.claude/skills/`); if they are, treat the requirement as met and do not mention the plugin. A plugin install cannot be checked programmatically, so only when the local folders are missing, ask. If missing, give the install steps (`/plugin marketplace add dopeboy0608/skills`, `/plugin install dopeboy0608-skills`, `/reload-plugins`) but do not run them. Without it the `/code-organizer` rules in `CLAUDE.md` (frontend and full-stack) cannot apply, and the `feature-strategy` large-task path (if selected) does not work.
-- **Strategy hook**: run the section of `references/strategy-hooks.md` that matches the marker's `strategy=` (and no other). It covers `speckit` (the user installs the CLI and runs `specify init` themselves; this skill shows the commands, waits for the user to say they are done, detects the result, then continues; the one-time `AGENTS.md` sync stays approval-based), a custom skill (guidance only, nothing is run), and `feature-strategy` / `none` (nothing extra).
+- **`dopeboy0608-skills` plugin** (provides `feature-strategy` for large tasks, and `code-organizer` and `fowler-refactor` for frontend and full-stack projects): check first whether the skills are present locally (`.claude/skills/feature-strategy`, and for frontend or full-stack `.claude/skills/code-organizer` and `.claude/skills/fowler-refactor`, or the same under `~/.claude/skills/`); if they are, treat the requirement as met and do not mention the plugin. A plugin install cannot be checked programmatically, so only when the local folders are missing, ask. If missing, give the install steps (`/plugin marketplace add dopeboy0608/skills`, `/plugin install dopeboy0608-skills`, `/reload-plugins`) but do not run them. Without it the large-task path does not work, and on frontend and full-stack the `/code-organizer` rules in `CLAUDE.md` cannot apply.
 - **Tracker `none`**: nothing to check; do not run `gh` and do not mention it.
 - **Tracker `custom:<name>`**: do not install or run anything. Tell the user that <name> must be reachable from Claude (a connector, its CLI, or pasted tickets) and that they set it up themselves.
 - **Tracker `github`** (only then): check `command -v gh`; if missing, tell the user how to install it and let them do it. Do not inspect the user's `gh` sign-in state; if a later `gh` command fails, report the error and tell the user to fix their `gh` setup themselves. Optionally check that `git remote` points to GitHub.
-  - **Labels**: the workflow uses `bug`, `feature`, `chore`, `docs`, `in-progress`. With a GitHub remote and a working `gh`, run `gh label list` (read only; if it fails, say so and treat the labels as pending) and show which of the five are missing. Do **not** create labels yourself: print one `gh label create <name> --color <hex> --description "<text>"` line per missing label for the user to run (in Claude Code they can prefix a command with `!`), then ask with two options, `1. Done, check and continue` / `2. Skip for now` (the same wait-and-detect prompt as in `strategy-hooks.md`). After `1`, run `gh label list` again: continue when all five exist; otherwise say which are still missing and ask again (at most 3 checks, then recommend skipping). Skipping is recorded in the report as pending; the workflow still works, only the `in-progress` label step of `issue-start` is skipped. Never edit or delete existing labels. Without a remote, skip and say so.
+  - **Labels**: the workflow uses `bug`, `feature`, `chore`, `docs`, `in-progress`. With a GitHub remote and a working `gh`, run `gh label list` (read only; if it fails, say so and treat the labels as pending) and show which of the five are missing. Do **not** create labels yourself: print one `gh label create <name> --color <hex> --description "<text>"` line per missing label for the user to run (in Claude Code they can prefix a command with `!`), then ask with two options, `1. Done, check and continue` / `2. Skip for now`. After `1`, run `gh label list` again: continue when all five exist; otherwise say which are still missing and ask again (at most 3 checks, then recommend skipping). Skipping is recorded in the report as pending; the workflow still works, only the `in-progress` label step of `issue-start` is skipped. Never edit or delete existing labels. Without a remote, skip and say so.
 - An interview-style plugin such as `grill-me` is optional; mention it in one line, never required.
 
 ### B5. Report
-Short summary: stack judged, CLI run/skipped, directories added/skipped, dependency status, and whether the selected strategy's requirement is met (say plainly if the large-task path will not work yet and why), and the next action (for example: "Start work with `/issue-start` and the issue number, ticket key or task description, depending on the tracker"). Mention only the selected strategy.
+Short summary: stack judged, CLI run/skipped, directories added/skipped, dependency status, and whether `feature-strategy` is available (say plainly if the large-task path will not work yet and why), and the next action (for example: "Start work with `/issue-start` and the issue number, ticket key or task description, depending on the tracker").
 
 ## Language
 
@@ -195,7 +187,7 @@ Write generated documents in the **document language chosen in question 1** (not
 | Prohibited | 금지 사항 |
 | GitHub issue management / Work tracking / Issue tracker: `<name>` | GitHub 이슈 관리 / 작업 관리 / 이슈 트래커: `<name>` |
 | Starting work on an issue | 이슈 작업 시작 워크플로우 |
-| Large-task workflow: `<strategy>` (`feature-strategy`, `speckit`, `custom skill`) | 큰 작업 워크플로우: `<strategy>` (`custom skill` → 사용자 지정 스킬) |
+| Large-task workflow: `feature-strategy` | 큰 작업 워크플로우: `feature-strategy` |
 | Keeping these documents in sync | 문서 동기화 규칙 |
 | Daily work history log | 일별 작업 히스토리 로그 |
 | Troubleshooting log | 트러블슈팅 로그 |
@@ -208,6 +200,6 @@ Keep file names, commands, label names (`in-progress`, ...), and skill names unt
 ## What this skill does not do
 
 - Run anything or write anything without approval, install plugins or tools on the user's behalf, or overwrite existing files (the template README is the one exception, after a yes).
-- Create `docs/spec/` or a "write the spec first" rule; small tasks work from the request or ticket, and large tasks are documented by the selected strategy.
+- Create `docs/spec/` or a "write the spec first" rule; small tasks work from the request or ticket, and large tasks are documented by `feature-strategy`.
 - Commit, push, or open PRs.
-- Change the strategy or tracker after the fact (that is done by editing the affected `CLAUDE.md` sections together, as its "Not automatic" rule describes, on the user's request).
+- Change the tracker after the fact (that is done by editing the affected `CLAUDE.md` sections together, as its "Not automatic" rule describes, on the user's request).
